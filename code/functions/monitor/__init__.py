@@ -62,14 +62,14 @@ def store_result(conn_str: str, table_name: str, site_url: str, result: dict) ->
         table.create_table()
         logging.info("Table %s created or already exists.", table_name)
     except Exception:
-        pass 
+        pass
 
     safe_pk = site_url.replace("https://", "").replace("http://", "").replace("/", "_").replace(":", "_")
     
     entity = {
         "PartitionKey": safe_pk,
         "RowKey": ts,
-        "Url": site_url,         
+        "Url": site_url,
         "StatusCode": result["status_code"],
         "ResponseTimeMs": result["response_time_ms"],
         "IsUp": result["is_up"],

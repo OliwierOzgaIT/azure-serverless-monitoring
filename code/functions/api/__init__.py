@@ -41,7 +41,6 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
             headers=_CORS,
         )
 
-    # DOWN sites first, then alphabetical
     results.sort(key=lambda s: (s["current_status"] != "DOWN", s["url"]))
 
     body = json.dumps(
@@ -60,7 +59,6 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
 
 def _build_site_summary(table, url: str, cutoff_str: str) -> dict:
     entities = []
-  
     safe_pk = url.replace("https://", "").replace("http://", "").replace("/", "_").replace(":", "_")
 
     try:
